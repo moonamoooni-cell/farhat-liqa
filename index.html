@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فَرْحَةُ لِقَاء | الثانوية الثالثة بالطائف</title>
+
+  <!-- الخطوط العربية الفاخرة: Aref Ruqaa، Amiri، Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            roseBg: '#FFF0F5',
+            roseBlush: '#FADADD',
+            rosePetal: '#F4C2C2',
+            ivoryPearl: '#FFF9F5',
+            roseDeep: '#D48C9C',
+            roseAccent: '#B5637A',
+            roseInk: '#4A2331',
+            sageInk: '#2C3E3A',
+            sageSoft: '#A9C7B3',
+            turquoisePearl: '#78C7BE',
+          },
+          fontFamily: {
+            ruqaa: ['"Aref Ruqaa"', 'serif'],
+            amiri: ['Amiri', 'serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- html2canvas لحفظ الرسائل والبطاقات والجداول كصور PNG -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg-rose: #FFF0F5;
+      --bg-blush: #FADADD;
+      --bg-petal: #F4C2C2;
+      --bg-ivory: #FFF9F5;
+      --rose-deep: #D48C9C;
+      --rose-accent: #9E4F66;
+      --ink-rose: #4A2331;
+      --ink-sage: #2C3E3A;
+      --sage: #A9C7B3;
+      --turquoise: #78C7BE;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      color: var(--ink-rose);
+      background-color: var(--bg-rose);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(250, 218, 221, 0.85) 0%, transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(244, 194, 194, 0.65) 0%, transparent 42%),
+        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.9) 0%, transparent 56%),
+        radial-gradient(circle at 16% 78%, rgba(169, 199, 179, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 85% 86%, rgba(250, 218, 221, 0.8) 0%, transparent 45%);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-art { font-family: 'Aref Ruqaa', serif; }
+    .font-naskh { font-family: 'Amiri', serif; }
+
+    /* خلفية اللؤلؤ واللمعات وبتلات الجوري الكثيفة */
+    #pearlCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    main, header, footer, nav {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* خامة الورق القطني اللؤلؤي الفاخر */
+    .pearl-paper {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 249, 245, 0.94) 55%, rgba(250, 218, 221, 0.55) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 18px 42px -16px rgba(158, 79, 102, 0.2),
+        0 4px 14px -2px rgba(74, 35, 49, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 0 24px rgba(255, 240, 245, 0.65);
+    }
+
+    /* إطار لؤلؤي هولوجرافي ناعم */
+    .holo-frame {
+      position: relative;
+    }
+    .holo-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 2px;
+      background: linear-gradient(135deg, #FFFFFF, #F4C2C2, #78C7BE, #FADADD, #FFFFFF);
+      background-size: 240% 240%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      animation: holoShift 9s ease infinite;
+    }
+    @keyframes holoShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* القلوب التفاعلية ثلاثية الأبعاد */
+    .heart-wrap {
+      perspective: 1200px;
+      cursor: pointer;
+    }
+    .heart-card-3d {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      transform-style: preserve-3d;
+    }
+    .heart-wrap:hover .heart-card-3d {
+      transform: translateY(-10px) scale(1.03);
+      filter: drop-shadow(0 24px 34px rgba(158, 79, 102, 0.28));
+    }
+    @keyframes pulseOnce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.09); }
+      70% { transform: scale(0.96); }
+      100% { transform: scale(1.03); }
+    }
+    .heart-pulse {
+      animation: pulseOnce 0.55s ease-out;
+    }
+
+    /* تناثر اللؤلؤ والبتلات عند الضغط */
+    @keyframes floatBurst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+      15% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot)); }
+    }
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: floatBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* حركة الأقسام المطوية */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.48s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* زر الكتاب الورقي المائي لبنك المعرفة */
+    .book-cover-btn {
+      background: linear-gradient(135deg, #9E4F66 0%, #D48C9C 52%, #F4C2C2 100%);
+      box-shadow:
+        0 18px 34px -10px rgba(158, 79, 102, 0.35),
+        inset 6px 0 14px rgba(255, 255, 255, 0.4),
+        inset -10px 0 18px rgba(74, 35, 49, 0.16);
+    }
+
+    /* بطاقات الأدعية والأظرف */
+    .duaa-card {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .duaa-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 36px -12px rgba(158, 79, 102, 0.22);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal-pop {
+      animation: modalPop 0.35s ease-out forwards;
+    }
+
+    /* الطباعة المنسقة لورق A4 */
+    @media print {
+      body * { visibility: hidden !important; }
+      #printArea, #printArea * { visibility: visible !important; }
+      #printArea {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        padding: 32px !important;
+        background: #FFF9F5 !important;
+        color: #4A2331 !important;
+        font-family: 'Amiri', serif !important;
+      }
+      #pearlCanvas { display: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFF0F5; }
+    ::-webkit-scrollbar-thumb { background: #E8B4BC; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9E4F66; }
+  </style>
+</head>
+<body>
+
+  <!-- طبقة اللؤلؤ الأبيض اللامع واللمعات الهولوجرافية وبتلات ورد الجوري الكثيفة -->
+  <canvas id="pearlCanvas" aria-hidden="true"></canvas>
+
+  <!-- شريط علوي أنيق يحتوي على اسم المدرسة وزر لوحة التحكم -->
+  <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/75 border-b border-roseBlush/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-white via-roseBlush to-roseDeep border border-white shadow-sm"></span>
+        <span class="text-sm sm:text-base font-bold text-roseInk">الثانوية الثالثة بالطائف</span>
+        <span class="hidden sm:inline text-roseDeep/60">|</span>
+        <span class="hidden sm:inline font-art text-xl text-roseAccent">فَرْحَةُ لِقَاء</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="#schedulesSection" class="hidden md:inline-flex px-3.5 py-1.5 rounded-full text-xs font-bold text-sageInk bg-roseBg hover:bg-roseBlush/70 transition">
+          جداول الاختبارات
+        </a>
+        <a href="#cinemaSection" class="hidden md:inline-flex px-3.5 py-1.5 rounded-full text-xs font-bold text-sageInk bg-roseBg hover:bg-roseBlush/70 transition">
+          سينما الأمل
+        </a>
+        
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       (1) الواجهة الرئيسية للمبادرة
+  ========================================================== -->
+  <header class="relative overflow-hidden min-h-[84vh] flex items-center justify-center px-4 py-14 sm:py-20">
+    <!-- زخارف ورد جوري مائي ولآلئ في الزوايا -->
+    <svg class="pointer-events-none select-none absolute -top-6 -right-6 w-64 sm:w-96 opacity-85" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+      <circle cx="220" cy="85" r="105" fill="url(#rWash1)"/>
+      <path d="M245 20C198 55 180 104 196 160C244 130 270 86 282 32Z" fill="#A9C7B3" fill-opacity="0.45"/>
+      <path d="M168 35C132 70 126 122 156 160C184 128 190 82 168 35Z" fill="#78C7BE" fill-opacity="0.25"/>
+      <g transform="translate(212,92)">
+        <ellipse rx="36" ry="18" fill="#FADADD" fill-opacity="0.9"/>
+        <ellipse rx="33" ry="16" transform="rotate(52)" fill="#F4C2C2" fill-opacity="0.85"/>
+        <ellipse rx="31" ry="14" transform="rotate(108)" fill="#FFFFFF" fill-opacity="0.95"/>
+        <ellipse rx="22" ry="12" transform="rotate(24)" fill="#FFF0F5"/>
+        <circle r="9" fill="#D48C9C" fill-opacity="0.5"/>
+      </g>
+      <circle cx="136" cy="70" r="7" fill="url(#pBead)"/>
+      <circle cx="118" cy="96" r="5" fill="url(#pBead)"/>
+      <circle cx="268" cy="176" r="6" fill="url(#pBead)"/>
+      <defs>
+        <radialGradient id="rWash1"><stop offset="0%" stop-color="#F4C2C2" stop-opacity="0.55"/><stop offset="100%" stop-color="#F4C2C2" stop-opacity="0"/></radialGradient>
+        <radialGradient id="pBead" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#FFF0F5"/><stop offset="100%" stop-color="#D48C9C"/></radialGradient>
+      </defs>
+    </svg>
+
+    <svg class="pointer-events-none select-none absolute -bottom-10 -left-8 w-64 sm:w-96 opacity-85" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+      <circle cx="96" cy="222" r="105" fill="url(#rWash2)"/>
+      <path d="M40 280C88 250 125 202 130 142C78 168 42 214 26 262Z" fill="#A9C7B3" fill-opacity="0.42"/>
+      <g transform="translate(106,214)">
+        <ellipse rx="34" ry="16" transform="rotate(18)" fill="#FFFFFF" fill-opacity="0.95"/>
+        <ellipse rx="30" ry="14" transform="rotate(76)" fill="#FADADD" fill-opacity="0.88"/>
+        <ellipse rx="26" ry="13" transform="rotate(135)" fill="#F4C2C2" fill-opacity="0.8"/>
+        <circle r="8" fill="#D48C9C" fill-opacity="0.45"/>
+      </g>
+      <circle cx="192" cy="242" r="6" fill="url(#pBead2)"/>
+      <circle cx="174" cy="264" r="4.5" fill="url(#pBead2)"/>
+      <defs>
+        <radialGradient id="rWash2"><stop offset="0%" stop-color="#FADADD" stop-opacity="0.65"/><stop offset="100%" stop-color="#FADADD" stop-opacity="0"/></radialGradient>
+        <radialGradient id="pBead2" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#FFF0F5"/><stop offset="100%" stop-color="#CFA4B1"/></radialGradient>
+      </defs>
+    </svg>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/90 border border-white shadow-md mb-6">
+        <span class="text-sm sm:text-base font-bold text-roseAccent">الثانوية الثالثة بالطائف</span>
+        <span class="text-roseDeep/60">•</span>
+        <span class="text-xs sm:text-sm font-medium text-sageInk">الفترة الدراسية الأولى 1448هـ</span>
+      </div>
+
+      <h1 id="siteTitleDisplay" class="font-art text-6xl sm:text-8xl lg:text-9xl font-bold text-roseAccent drop-shadow-sm mb-5 leading-tight">
+        فَرْحَةُ لِقَاء
+      </h1>
+
+      <p id="siteTaglineDisplay" class="font-naskh text-xl sm:text-3xl font-bold text-sageInk mb-7 leading-relaxed">
+        «نستعد بثقة.. ونسعى بطمأنينة.. ونلتقي على فرحة الإنجاز»
+      </p>
+
+      <div class="pearl-paper holo-frame rounded-3xl p-6 sm:p-9 max-w-3xl mx-auto mb-9">
+        <p id="siteWelcomeDisplay" class="font-naskh text-lg sm:text-2xl leading-loose text-roseInk">
+          أهلًا بكِ في فرحة لقاء، مساحة صُممت لترافقكِ في أيام الاختبارات النهائية، وتمنحكِ ما تحتاجينه من تنظيم وطمأنينة وتشجيع. هنا تلتقي كلمات الأهل والمعلمات والطالبات، لتصنع رحلة استعداد أجمل، وخطوات أكثر ثقة نحو الإنجاز.
+        </p>
+      </div>
+
+      <a href="#heartsSection" class="inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full bg-gradient-to-l from-roseAccent via-roseDeep to-rosePetal text-white font-bold text-base sm:text-lg shadow-xl shadow-roseAccent/25 hover:shadow-2xl hover:-translate-y-0.5 transition-all active:scale-95">
+        <span>ابدئي رحلتكِ نحو الإنجاز</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 space-y-20 sm:space-y-24 pb-20">
+
+    <!-- =========================================================
+         (2) ثلاثة قلوب تفاعلية مرصعة باللؤلؤ لكلمات الإدارة المدرسية
+    ========================================================== -->
+    <section id="heartsSection" class="scroll-mt-20">
+      <div class="text-center mb-10 sm:mb-14">
+        <span class="inline-block px-4 py-1 rounded-full bg-white/90 text-roseAccent border border-roseBlush text-xs sm:text-sm font-bold mb-3 shadow-sm">
+          كلمات من القلب إلى قلوبكن
+        </span>
+        <h2 class="font-art text-4xl sm:text-5xl font-bold text-roseAccent mb-3">رسائل الإدارة المدرسية</h2>
+        <p class="font-naskh text-lg sm:text-xl text-sageInk max-w-xl mx-auto">
+          انقري على أي قلب مرصع باللؤلؤ لتتفتح أمامكِ ورقة مليئة بالطمأنينة والثقة والأمل
+        </p>
+      </div>
+
+      <div id="heartsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-center justify-items-center">
+        <!-- يتم توليد القلوب الثلاثة تلقائيًا بالترتيب الإلزامي -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         (3) قسم «موعدنا مع الإنجاز» — 5 خانات لجداول الاختبارات
+    ========================================================== -->
+    <section id="schedulesSection" class="scroll-mt-20">
+      <div class="text-center mb-10 sm:mb-12">
+        <span class="inline-block px-4 py-1 rounded-full bg-white/90 text-sageInk border border-turquoisePearl/50 text-xs sm:text-sm font-bold mb-3 shadow-sm">
+          الفترة الدراسية الأولى 1448هـ
+        </span>
+        <h2 class="font-art text-4xl sm:text-5xl font-bold text-roseAccent mb-3">موعدنا مع الإنجاز</h2>
+        <p class="text-sm sm:text-base text-sageInk/90 max-w-2xl mx-auto leading-relaxed">
+          اختاري صفكِ ومساركِ للاطلاع على جدول اختباراتكِ النهائية الرسمي، واستعدي لكل يوم بثقة وطمأنينة.
+        </p>
+      </div>
+
+      <div id="schedulesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- يتم توليد الجداول الخمسة تلقائيًا -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         (4) قسم «سينما الأمل» — 5 أفلام YouTube
+    ========================================================== -->
+    <section id="cinemaSection" class="scroll-mt-20">
+      <div class="text-center mb-10 sm:mb-12">
+        <span class="inline-block px-4 py-1 rounded-full bg-white/90 text-roseAccent border border-roseBlush text-xs sm:text-sm font-bold mb-3 shadow-sm">
+          جرعات من الأمل والهدوء
+        </span>
+        <h2 class="font-art text-4xl sm:text-5xl font-bold text-roseAccent mb-3">سينما الأمل</h2>
+        <p class="text-sm sm:text-base text-sageInk/90 max-w-2xl mx-auto leading-relaxed">
+          خمس حكايات قصيرة، تحمل لكِ طمأنينة، وتمنحكِ فكرة، وترافقكِ بخطوة جميلة نحو اختبارات أكثر ثقة.
+        </p>
+      </div>
+
+      <div id="cinemaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- يتم توليد الأفلام الخمسة تلقائيًا -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         (5) زر مطوي: «بنك المعرفة الإثرائي من معلمتك»
+    ========================================================== -->
+    <section id="knowledgeSection" class="scroll-mt-20">
+      <button onclick="toggleAccordion('knowledgeAcc')" class="w-full book-cover-btn rounded-3xl p-6 sm:p-8 text-white flex items-center justify-between gap-4 text-right transition hover:-translate-y-0.5 active:scale-[0.99]">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl shrink-0 border border-white/30">
+            📚
+          </div>
+          <div>
+            <h2 class="font-art text-2xl sm:text-4xl font-bold mb-1">بنك المعرفة الإثرائي من معلمتك</h2>
+            <p class="text-xs sm:text-base text-white/95">من معلمتكِ إليكِ.. معرفة تعينكِ، ومراجعة تقرّبكِ من الإنجاز.</p>
+          </div>
+        </div>
+        <span id="knowledgeAccIcon" class="w-10 h-10 rounded-full bg-white/25 flex items-center justify-center text-xl transition-transform duration-300 shrink-0">⌄</span>
+      </button>
+
+      <div id="knowledgeAcc" class="accordion-content">
+        <div class="accordion-inner">
+          <div class="pearl-paper holo-frame rounded-3xl p-5 sm:p-8 mt-4 space-y-8">
+            <!-- تصنيفات الصفوف -->
+            <div class="flex flex-wrap gap-2 justify-center" id="knowledgeFilterBar"></div>
+            <!-- المواد الإثرائية المعتمدة -->
+            <div id="knowledgeList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+            <!-- نموذج إضافة مشاركة إثرائية من معلمة -->
+            <div class="pt-6 border-t border-roseBlush">
+              <h3 class="font-art text-2xl sm:text-3xl font-bold text-roseAccent mb-4">إضافة مادة إثرائية جديدة</h3>
+              <div class="bg-white/80 rounded-2xl border border-roseBlush p-4 text-sm text-sageInk" data-contact="knowledge">استقبال المشاركات غير متاح حاليًا. تُضاف المواد والرسائل المعتمدة من المدرسة فقط.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         (6) زر مطوي: «من قلوب الأهل.. إليكن»
+    ========================================================== -->
+    <section id="parentsSection" class="scroll-mt-20">
+      <button onclick="toggleAccordion('parentsAcc')" class="w-full pearl-paper holo-frame rounded-3xl p-6 sm:p-7 flex items-center justify-between gap-4 text-right transition hover:-translate-y-0.5">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-roseBlush/70 flex items-center justify-center text-2xl shrink-0">🌹</div>
+          <div>
+            <h2 class="font-art text-2xl sm:text-3xl font-bold text-roseAccent mb-1">من قلوب الأهل.. إليكن</h2>
+            <p class="text-xs sm:text-sm text-sageInk">كلمات محبة، ودعوات صادقة، ورسائل تشجيع ترافق بناتنا في رحلة الاختبارات.</p>
+          </div>
+        </div>
+        <span id="parentsAccIcon" class="w-10 h-10 rounded-full bg-roseBg flex items-center justify-center text-roseAccent text-xl transition-transform duration-300 shrink-0">⌄</span>
+      </button>
+
+      <div id="parentsAcc" class="accordion-content">
+        <div class="accordion-inner">
+          <div class="pearl-paper rounded-3xl p-5 sm:p-8 mt-4 space-y-6">
+            <div id="parentsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <div class="pt-6 border-t border-roseBlush">
+              <h3 class="font-art text-2xl font-bold text-roseAccent mb-3">أرسل رسالة تشجيع لابنتكِ أو لجميع الطالبات</h3>
+              <div class="bg-white/80 rounded-2xl border border-roseBlush p-4 text-sm text-sageInk" data-contact="parents">استقبال المشاركات غير متاح حاليًا. تُضاف المواد والرسائل المعتمدة من المدرسة فقط.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         (7) زر مطوي: «من طالبة إلى قلب طالبة»
+    ========================================================== -->
+    <section id="studentsSection" class="scroll-mt-20">
+      <button onclick="toggleAccordion('studentsAcc')" class="w-full pearl-paper holo-frame rounded-3xl p-6 sm:p-7 flex items-center justify-between gap-4 text-right transition hover:-translate-y-0.5">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-turquoisePearl/25 flex items-center justify-center text-2xl shrink-0">💌</div>
+          <div>
+            <h2 class="font-art text-2xl sm:text-3xl font-bold text-roseAccent mb-1">من طالبة إلى قلب طالبة</h2>
+            <p class="text-xs sm:text-sm text-sageInk">قد تكون كلماتكِ البسيطة أجمل ما تحتاجه زميلتكِ اليوم.</p>
+          </div>
+        </div>
+        <span id="studentsAccIcon" class="w-10 h-10 rounded-full bg-roseBg flex items-center justify-center text-roseAccent text-xl transition-transform duration-300 shrink-0">⌄</span>
+      </button>
+
+      <div id="studentsAcc" class="accordion-content">
+        <div class="accordion-inner">
+          <div class="pearl-paper rounded-3xl p-5 sm:p-8 mt-4 space-y-6">
+            <div id="studentsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <div class="pt-6 border-t border-roseBlush">
+              <h3 class="font-art text-2xl font-bold text-roseAccent mb-3">اكتبي رسالة طمأنينة لزميلاتكِ</h3>
+              <div class="bg-white/80 rounded-2xl border border-roseBlush p-4 text-sm text-sageInk" data-contact="students">استقبال المشاركات غير متاح حاليًا. تُضاف المواد والرسائل المعتمدة من المدرسة فقط.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         (8) قسم «بطاقة تطمئن قلبكِ» — 8 بطاقات تفاعلية
+    ========================================================== -->
+    <section id="duaaSection" class="scroll-mt-20">
+      <div class="text-center mb-10 sm:mb-12">
+        <span class="inline-block px-4 py-1 rounded-full bg-white/90 text-roseAccent border border-roseBlush text-xs sm:text-sm font-bold mb-3 shadow-sm">
+          أظرف مائية مليئة بالسكينة
+        </span>
+        <h2 class="font-art text-4xl sm:text-5xl font-bold text-roseAccent mb-3">بطاقة تطمئن قلبكِ</h2>
+        <p class="text-sm sm:text-base text-sageInk max-w-xl mx-auto">
+          اختاري بطاقة، وخذي منها دعاءً أو كلمة طيبة ترافقكِ في أيام الاختبارات.
+        </p>
+      </div>
+
+      <div id="duaaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- يتم توليد البطاقات الثماني تلقائيًا -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       (9) التذييل الرسمي للموقع
+  ========================================================== -->
+  <footer class="relative overflow-hidden bg-gradient-to-b from-[#9E4F66] via-[#833D52] to-[#5D2939] text-white pt-14 pb-12 px-4">
+    <div class="max-w-4xl mx-auto text-center space-y-4">
+      <h3 class="font-art text-4xl sm:text-5xl font-bold tracking-wide">فَرْحَةُ لِقَاء</h3>
+      <p class="font-naskh text-lg sm:text-2xl text-roseBg">
+        «نستعد بثقة.. ونسعى بطمأنينة.. ونلتقي على فرحة الإنجاز»
+      </p>
+      <div class="inline-block px-5 py-1.5 rounded-full bg-white/15 border border-roseBlush/40 text-sm font-bold">
+        الثانوية الثالثة بالطائف
+      </div>
+      <div class="pt-4 border-t border-white/20 max-w-2xl mx-auto space-y-1.5 text-sm sm:text-base text-white/95">
+        <p class="font-bold mb-2">فريق عمل مبادرة «فرحة لقاء»</p>
+        <p class="font-naskh text-lg">الموجهة الطلابية: أ. أماني الشمراني</p>
+        <p class="font-naskh text-lg">وكيلة الشؤون الطلابية: أ. خديجة القرشي</p>
+        <p class="font-naskh text-lg">بإشراف مديرة المدرسة: أ. جميلة الثبيتي</p>
+        <p class="text-xs sm:text-sm text-roseBlush pt-2 font-bold">العام الهجري 1448هـ</p>
+      </div>
+      <p class="pt-3 font-naskh text-base sm:text-xl italic text-roseBlush">
+        «من قلوب تؤمن بقدراتكن.. إلى أحلام تستحق أن تزهر»
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       النوافذ المنبثقة (Modals)
+  ========================================================== -->
+
+  <!-- 1. نافذة رسالة القلب كاملة -->
+  <div id="heartModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-roseInk/55 backdrop-blur-sm">
+    <div class="pearl-paper holo-frame w-full max-w-2xl max-h-[92vh] flex flex-col rounded-3xl overflow-hidden animate-modal-pop">
+      <div id="heartLetterCapture" class="overflow-y-auto p-6 sm:p-10 bg-ivoryPearl">
+        <div class="text-center mb-6 pb-5 border-b border-roseBlush">
+          <div id="hmRoleBadge" class="inline-block px-4 py-1 rounded-full text-xs font-bold mb-3 bg-roseBg text-roseAccent"></div>
+          <h3 id="hmTitle" class="font-art text-3xl sm:text-4xl font-bold text-roseAccent"></h3>
+        </div>
+        <div id="hmBody" class="font-naskh space-y-4 text-lg sm:text-2xl leading-[2.05] text-roseInk whitespace-pre-line"></div>
+        <div id="hmSign" class="font-art mt-8 pt-5 border-t border-roseBlush text-left font-bold text-roseAccent text-xl sm:text-2xl whitespace-pre-line"></div>
+      </div>
+      <div class="bg-white/95 border-t border-roseBlush p-3.5 sm:p-4 flex flex-wrap gap-2 justify-center">
+        <button onclick="downloadElementAsPng('heartLetterCapture', 'رسالة_فرحة_لقاء.png')" class="px-5 py-2.5 rounded-full bg-roseAccent text-white text-xs sm:text-sm font-bold hover:opacity-90 transition">
+          احتفظوا بالرسالة (PNG)
+        </button>
+        <button onclick="printHeartMessage()" class="px-5 py-2.5 rounded-full bg-turquoisePearl text-sageInk text-xs sm:text-sm font-bold hover:opacity-90 transition">
+          اطبعوا الرسالة (A4)
+        </button>
+        <button onclick="closeModal('heartModal')" class="px-5 py-2.5 rounded-full bg-roseBg text-roseInk text-xs sm:text-sm font-bold hover:bg-roseBlush transition">
+          إغلاق الرسالة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- منطقة الطباعة الخفية لورق A4 -->
+  <div id="printArea" class="hidden"></div>
+
+  <!-- 2. نافذة عرض الجدول المكبر -->
+  <div id="scheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-roseInk/60 backdrop-blur-sm">
+    <div class="pearl-paper w-full max-w-3xl max-h-[92vh] flex flex-col rounded-3xl overflow-hidden animate-modal-pop">
+      <div id="scheduleCaptureArea" class="overflow-y-auto p-5 sm:p-8 bg-white"></div>
+      <div class="bg-roseBg border-t border-roseBlush p-3.5 flex flex-wrap gap-2 justify-center">
+        <button onclick="downloadElementAsPng('scheduleCaptureArea', 'جدول_الاختبارات.png')" class="px-5 py-2.5 rounded-full bg-roseAccent text-white text-xs sm:text-sm font-bold">
+          تحميل الجدول (PNG)
+        </button>
+        <button onclick="closeModal('scheduleModal')" class="px-5 py-2.5 rounded-full bg-white text-roseInk text-xs sm:text-sm font-bold border border-roseBlush">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. نافذة تشغيل فيلم YouTube -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-roseInk/75 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl animate-modal-pop">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-roseBg border-b border-roseBlush">
+        <h3 id="vmTitle" class="font-art text-xl sm:text-2xl font-bold text-roseAccent truncate"></h3>
+        <button onclick="closeVideoModal()" class="w-9 h-9 rounded-full bg-white text-roseInk font-bold hover:bg-roseBlush transition">✕</button>
+      </div>
+      <div class="relative w-full pt-[56.25%] bg-black">
+        <iframe id="vmIframe" class="absolute inset-0 w-full h-full" src="" title="سينما الأمل" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="p-4 flex items-center justify-between gap-3 bg-white">
+        <p id="vmDesc" class="text-xs sm:text-sm text-sageInk"></p>
+        <a id="vmFallbackLink" href="#" target="_blank" rel="noopener" class="shrink-0 px-4 py-2 rounded-full bg-roseAccent text-white text-xs font-bold">
+          فتح على YouTube
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. نافذة بطاقة الدعاء والتحفيز -->
+  <div id="duaaModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-roseInk/55 backdrop-blur-sm">
+    <div class="pearl-paper holo-frame w-full max-w-md rounded-3xl overflow-hidden animate-modal-pop">
+      <div id="duaaCaptureArea" class="p-8 sm:p-10 text-center bg-gradient-to-b from-white via-ivoryPearl to-roseBg">
+        <div id="dmBadge" class="inline-block px-4 py-1 rounded-full text-xs font-bold mb-4"></div>
+        <h3 id="dmTitle" class="font-art text-3xl font-bold text-roseAccent mb-4"></h3>
+        <p id="dmText" class="font-naskh text-2xl sm:text-3xl leading-loose text-roseInk mb-6"></p>
+        <p class="text-xs text-roseAccent/80 font-bold">فَرْحَةُ لِقَاء • الثانوية الثالثة بالطائف • 1448هـ</p>
+      </div>
+      <div class="bg-white p-3.5 flex gap-2 justify-center border-t border-roseBlush">
+        <button onclick="downloadElementAsPng('duaaCaptureArea', 'بطاقة_تطمئن_قلبك.png')" class="px-5 py-2.5 rounded-full bg-roseAccent text-white text-xs sm:text-sm font-bold">
+          احفظي بطاقتكِ (PNG)
+        </button>
+        <button onclick="closeModal('duaaModal')" class="px-5 py-2.5 rounded-full bg-roseBg text-roseInk text-xs sm:text-sm font-bold">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- رسالة إشعار لطيفة (Toast) بديلًا عن alert -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden px-6 py-3 rounded-full bg-roseInk text-white text-sm font-bold shadow-xl"></div>
+
+  <!-- =========================================================
+       الشيفرة البرمجية الكاملة للموقع
+  ========================================================== -->
+  <script>
+window.FARHAT_DATA = {
+  "siteTitle": "فَرْحَةُ لِقَاء",
+  "siteTagline": "«نستعد بثقة.. ونسعى بطمأنينة.. ونلتقي على فرحة الإنجاز»",
+  "siteWelcome": "أهلًا بكِ في فرحة لقاء، مساحة صُممت لترافقكِ في أيام الاختبارات النهائية، وتمنحكِ ما تحتاجينه من تنظيم وطمأنينة وتشجيع. هنا تلتقي كلمات الأهل والمعلمات والطالبات، لتصنع رحلة استعداد أجمل، وخطوات أكثر ثقة نحو الإنجاز.",
+  "hearts": [
+    {
+      "id": "amany",
+      "role": "الموجهة الطلابية",
+      "name": "أ. أماني الشمراني",
+      "title": "إلى قلوبٍ نؤمن بها",
+      "gStart": "#78C7BE",
+      "gEnd": "#FADADD",
+      "emoji": "🌹",
+      "body": "بناتي الغاليات، وأولياء الأمور الكرام، وزميلاتي المعلمات الفاضلات..\nفي كل موسم اختبارات، تتجدد الأحلام، وتكبر الأمنيات، وتبدأ رحلة جميلة من الاجتهاد والأمل. وفي هذه الأيام، لا نحتاج إلى المزيد من القلق بقدر حاجتنا إلى قلوبٍ تطمئننا، وكلماتٍ تمنحنا الثقة، وأيدٍ تمتد بالعطاء.\n\nإلى طالباتي الغاليات..\nأريدكن أن تتذكرن أنكن أكبر من ورقة اختبار، وأجمل من أن تختصر قدراتكن درجة، وأقوى من أن يهزم ثقتكن سؤال صعب.\nاجتهدن، ونظّمن أوقاتكن، وخذن بأسباب النجاح، ثم امضين مطمئنات. لا تسمحن للقلق أن يسرق منكن جمال المحاولة، ولا للمقارنة أن تطفئ نور قدراتكن.\nوأريد من كل واحدة منكن أن تقول لنفسها:\n«سأبذل أفضل ما لديّ، وسأكون فخورة بجهدي، وسأتعلم من كل تجربة».\n\nإلى أولياء الأمور الكرام..\nخلف كل طالبة قلب يحتاج إلى الطمأنينة، وروح تزهر بالكلمة الطيبة.\nكونوا لبناتكم السند الذي لا يتغير بتغير النتائج، والحضن الذي لا تضيق مساحته عند التعثر، والصوت الذي يقول: «نحن نثق بكِ، ونقدّر اجتهادكِ».\nفقد تنسى ابنتكم بعض ما ذاكرته، لكنها لن تنسى كيف جعلتموها تشعر بالأمان في أيام كانت تحتاج فيه إلى دعمكم.\n\nإلى زميلاتي المعلمات الفاضلات..\nأنتم شريكات الأثر الجميل، وصانعات الثقة في نفوس طالباتنا.\nقد تكون كلمة تشجيع من معلمة، أو نظرة تقدير، أو رسالة طمأنينة، هي ما تحتاجه طالبة لتستعيد ثقتها بنفسها.\nفلنجعل من هذه الأيام فرصة لنمنح طالباتنا المعرفة مقرونة بالرحمة، والتوجيه مصحوبًا بالأمل، والتشجيع الذي يبقى أثره حتى بعد انتهاء الاختبارات.\n\nوإلى كل قلب يقرأ رسالتي..\nلنتذكر أن النجاح لا يُقاس بالدرجات وحدها، بل بما نتعلمه من رحلتنا، وبما نبذله من جهد، وبالأثر الطيب الذي نتركه في قلوب الآخرين.\nومن هنا جاءت «فرحة لقاء»؛ لتكون أكثر من مبادرة للاستعداد للاختبارات، بل مساحة تلتقي فيها كلماتنا على الطمأنينة، وتتكاتف فيها جهود المدرسة والأسرة، وتزهر فيها ثقة طالباتنا بأنفسهن.\nأسأل الله أن يشرح صدور بناتنا، وينير بصائرهن، ويبارك في أوقاتهن وجهودهن، ويكتب لهن التوفيق والسداد.\nوتذكّرن يا بناتي..\n«نحن لا ننتظر منكن الكمال، بل نؤمن بقدرتكن على المحاولة، ونفخر بكل خطوة تخطونها نحو الأفضل».",
+      "sign": "مع تحياتي،\nالموجهة الطلابية: أ. أماني الشمراني"
+    },
+    {
+      "id": "khadijah",
+      "role": "وكيلة الشؤون الطلابية",
+      "name": "أ. خديجة القرشي",
+      "title": "معًا.. تزهر فرحة النجاح",
+      "gStart": "#A9C7B3",
+      "gEnd": "#78C7BE",
+      "emoji": "🤍",
+      "body": "طالبتي الغالية،\nاطمئني، فأنتِ قادرة على النجاح. ثقي بنفسكِ واجتهدي، فثمرة تعبكِ فرحةٌ تستحق الانتظار. دعواتنا لكِ بالتوفيق والتميز.\n\nولي الأمر الكريم،\nنأمل متابعة ابنتكم خلال فترة الاختبارات، وتهيئة الأجواء المناسبة لها، سائلين الله لها التوفيق والنجاح.\n\nمعلماتنا الفاضلات،\nشكرًا لعطائكنّ الذي يزهر نجاحًا في قلوب طالباتنا.",
+      "sign": "مع تحياتي،\nوكيلة الشؤون الطلابية: أ. خديجة القرشي"
+    },
+    {
+      "id": "jamilah",
+      "role": "مديرة المدرسة",
+      "name": "أ. جميلة الثبيتي",
+      "title": "بالثقة والاجتهاد.. تزهر أحلامنا",
+      "gStart": "#A9C7B3",
+      "gEnd": "#FFF9F5",
+      "emoji": "🌸",
+      "body": "ابنتي الطالبة،\nكل خطوة صغيرة تقرّبكِ من هدفكِ، والتحديات فرص للتقدم. والنجاح لا يأتي من الراحة وحدها، بل من الاجتهاد والمثابرة.\nوفقكنّ الله وسدّد خطاكنّ.\n\nوليّ الأمر الفاضل،\nهدوء البيت، والنوم المبكر، وكلمة مطمئنة، قد تكون أثمن من ساعات يقضيها الأبناء في القلق.\nثقتكم بأبنائكم تمنحهم الثبات والطمأنينة.\n\nمعلماتنا الفاضلات،\nشكرًا لصبركنّ ودقتكنّ؛ فكل ورقة تُصحَّح هي خطوة في صناعة مستقبل طالباتنا.\nأجر تعبكنّ محفوظ بإذن الله، والنتائج الجميلة قريبة بعونه وتوفيقه.",
+      "sign": "مع تحياتي،\nمديرة المدرسة: أ. جميلة الثبيتي"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "g1",
+      "grade": "الأول ثانوي، السنة المشتركة",
+      "rows": [
+        [
+          "الأحد 1448/7/25هـ",
+          "علم الأحياء",
+          "7:30 إلى 9:30"
+        ],
+        [
+          "الاثنين 1448/7/26هـ",
+          "الرياضيات",
+          "7:30 إلى 10:00"
+        ],
+        [
+          "الثلاثاء 1448/7/27هـ",
+          "علم الكيمياء",
+          "7:30 إلى 9:30"
+        ],
+        [
+          "الأربعاء 1448/7/28هـ",
+          "اللغة الإنجليزية",
+          "7:30 إلى 10:00"
+        ]
+      ]
+    },
+    {
+      "id": "g2",
+      "grade": "الثاني ثانوي، عام",
+      "rows": [
+        [
+          "الأحد 1448/7/25هـ",
+          "علم الأحياء",
+          "7:30 إلى 9:30"
+        ],
+        [
+          "الاثنين 1448/7/26هـ",
+          "اللغة الإنجليزية",
+          "7:30 إلى 10:00"
+        ],
+        [
+          "الثلاثاء 1448/7/27هـ",
+          "علم الفيزياء",
+          "7:30 إلى 9:30"
+        ],
+        [
+          "الأربعاء 1448/7/28هـ",
+          "علم الكيمياء",
+          "7:30 إلى 10:00"
+        ],
+        [
+          "الخميس 1448/7/29هـ",
+          "الرياضيات",
+          "7:30 إلى 10:00"
+        ]
+      ]
+    },
+    {
+      "id": "g3",
+      "grade": "الثاني ثانوي، مسار إدارة",
+      "rows": [
+        [
+          "الاثنين 1448/7/26هـ",
+          "اللغة الإنجليزية",
+          "7:30 إلى 10:00"
+        ]
+      ]
+    },
+    {
+      "id": "g4",
+      "grade": "الثالث ثانوي، عام",
+      "rows": [
+        [
+          "الأحد 1448/7/25هـ",
+          "الرياضيات",
+          "7:30 إلى 9:30"
+        ],
+        [
+          "الاثنين 1448/7/26هـ",
+          "علم الفيزياء",
+          "7:30 إلى 10:00"
+        ],
+        [
+          "الثلاثاء 1448/7/27هـ",
+          "علم الكيمياء",
+          "7:30 إلى 9:30"
+        ],
+        [
+          "الأربعاء 1448/7/28هـ",
+          "اللغة الإنجليزية",
+          "7:30 إلى 10:00"
+        ],
+        [
+          "الخميس 1448/7/29هـ",
+          "علم الأرض والفضاء",
+          "7:30 إلى 10:00"
+        ]
+      ]
+    },
+    {
+      "id": "g5",
+      "grade": "الثالث ثانوي، مسار إدارة",
+      "rows": [
+        [
+          "الأربعاء 1448/7/28هـ",
+          "اللغة الإنجليزية",
+          "7:30 إلى 10:00"
+        ]
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "Kj2eHtmjpQo",
+      "title": "ليلة الاختبار… كيف أستعد؟",
+      "desc": "رحلة منزلية هادئة تساعدكِ على تنظيم المذاكرة، وترتيب الأولويات، والاستعداد لصباح الاختبار بثقة."
+    },
+    {
+      "id": "RlwORC6u5_4",
+      "title": "لا تدعي القلق يسرق تركيزك",
+      "desc": "رسالة مطمئنة تساعدكِ على فهم القلق والتعامل معه بهدوء، واستعادة تركيزكِ خطوة بخطوة."
+    },
+    {
+      "id": "LcofglhNBk4",
+      "title": "رسالة من مستقبلك",
+      "desc": "حكاية سينمائية مؤثرة تذكّركِ بأن كل محاولة صادقة، وكل خطوة صغيرة، تترك أثرًا جميلًا في مستقبلكِ."
+    },
+    {
+      "id": "ARJ-WNf7Yto",
+      "title": "خمس خطوات لاختبار أكثر هدوءًا",
+      "desc": "خمس خطوات عملية تبدأ بتنظيم المراجعة، وتنتهي بالتعامل مع ورقة الاختبار بثقة وتركيز."
+    },
+    {
+      "id": "RY2MyXVPOM8",
+      "title": "الدرجة لا تختصر قيمتك",
+      "desc": "رسالة تربوية تذكّركِ بأن النتائج مهمة، لكنها لا تختصر مواهبكِ وقدراتكِ وقيمتكِ الإنسانية."
+    }
+  ],
+  "duaaCards": [
+    {
+      "id": 1,
+      "type": "آية قرآنية",
+      "title": "دعاء العلم",
+      "text": "«رَبِّ زِدْنِي عِلْمًا».",
+      "bg": "from-white to-roseBg"
+    },
+    {
+      "id": 2,
+      "type": "دعاء عام",
+      "title": "دعاء التيسير",
+      "text": "«اللهم يسّر لي أمري، ووفقني لما فيه الخير».",
+      "bg": "from-white to-[#EAF6F4]"
+    },
+    {
+      "id": 3,
+      "type": "دعاء عام",
+      "title": "دعاء الطمأنينة",
+      "text": "«اللهم ارزقني سكينة القلب، ووضوح الفكر، وحسن التوكل عليك».",
+      "bg": "from-white to-roseBlush/60"
+    },
+    {
+      "id": 4,
+      "type": "رسالة تحفيزية",
+      "title": "رسالة ثقة",
+      "text": "«لقد اجتهدتِ، فثقي بما بذلتِه، واستقبلي اختباركِ بهدوء».",
+      "bg": "from-white to-[#EEF5F0]"
+    },
+    {
+      "id": 5,
+      "type": "رسالة تحفيزية",
+      "title": "رسالة أمل",
+      "text": "«لا تجعلي القلق يسبق خطواتكِ، فكل بداية هادئة تمنحكِ فرصة أجمل».",
+      "bg": "from-white to-roseBg"
+    },
+    {
+      "id": 6,
+      "type": "رسالة تحفيزية",
+      "title": "رسالة إنجاز",
+      "text": "«ابدئي بما تعرفينه، وخذي وقتكِ في التفكير، وتذكّري أن الهدوء يعينكِ على التركيز».",
+      "bg": "from-white to-[#EAF6F4]"
+    },
+    {
+      "id": 7,
+      "type": "رسالة تحفيزية",
+      "title": "رسالة تقدير",
+      "text": "«مهما كانت النتيجة، فإن اجتهادكِ يستحق التقدير، والتعلم رحلة مستمرة».",
+      "bg": "from-white to-roseBlush/60"
+    },
+    {
+      "id": 8,
+      "type": "دعاء عام",
+      "title": "دعاء ختامي",
+      "text": "«اللهم بارك في أوقاتنا وجهودنا، ووفقنا لما تحب وترضى».",
+      "bg": "from-white to-[#EEF5F0]"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "c1",
+      "section": "parents",
+      "status": "approved",
+      "author": "ولي أمر",
+      "title": "فخورون بكِ دائمًا",
+      "body": "نحن نثق بقدراتكِ ونقدّر اجتهادكِ، أسأل الله أن يشرح صدركِ ويوفقكِ في كل خطوة.",
+      "date": "1448/7/20هـ"
+    },
+    {
+      "id": "c2",
+      "section": "students",
+      "status": "approved",
+      "author": "طالبة من فرحة لقاء",
+      "title": "خطوة صغيرة تكفي",
+      "body": "لا تؤجلي البداية، فخطوة صغيرة اليوم تصنع فرقًا جميلًا غدًا. ثقي بما تعلمتِه!",
+      "date": "1448/7/21هـ"
+    }
+  ],
+  "formLinks": {
+    "knowledge": "",
+    "students": "",
+    "parents": ""
+  }
+};
+</script>
+  <script>
+    let appState = {hearts: [], schedules: [], videos: [], duaaCards: [], contributions: []};
+    let currentKnowledgeFilter = 'الكل';
+    function safeLink(v) {try {const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    function refreshPublic() {
+      if (!window.FARHAT_DATA) {showToast('تعذر تحميل المحتوى المعتمد.'); return;}
+      appState = window.FARHAT_DATA;
+      appState.contributions = (appState.contributions || []).filter(x => x.status === 'approved');
+      renderHearts(); renderSchedules(); renderCinema(); renderContributions(); renderDuaa();
+      document.querySelectorAll('[data-contact]').forEach(el => {
+        try {
+          const u = new URL(appState.formLinks?.[el.dataset.contact]);
+          if (u.protocol !== 'https:' || u.username || u.password) return;
+          const a = document.createElement('a');
+          a.href=u.href; a.target='_blank'; a.rel='noopener noreferrer';
+          a.className='inline-block rounded-full bg-roseAccent text-white px-5 py-2 font-bold';
+          a.textContent='إرسال مشاركة للمراجعة';
+          el.textContent='لا تُعرض المشاركة هنا إلا بعد اعتمادها. لا تضعي أسماء الطالبات أو أرقام التواصل أو بيانات شخصية. ';
+          el.appendChild(a);
+        } catch {}
+      });
+    }
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // 1. رسم القلوب الثلاثة بإطار اللؤلؤ الأبيض اللامع ثلاثي الأبعاد
+    function renderHearts() {
+      const grid = document.getElementById('heartsGrid');
+      const heartPath = 'M160 278 C160 278 24 196 24 102 C24 52 63 18 109 18 C134 18 151 31 160 47 C169 31 186 18 211 18 C257 18 296 52 296 102 C296 196 160 278 160 278 Z';
+      grid.innerHTML = appState.hearts.map((h) => `
+        <div class="heart-wrap w-full max-w-[340px] text-center" onclick="openHeart('${h.id}', this)">
+          <div class="heart-card-3d relative mx-auto">
+            <svg viewBox="0 0 320 295" class="w-full h-auto drop-shadow-md">
+              <defs>
+                <linearGradient id="hg_${h.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="${h.gStart}" stop-opacity="0.92"/>
+                  <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="${h.gEnd}" stop-opacity="0.95"/>
+                </linearGradient>
+                <radialGradient id="shine_${h.id}" cx="30%" cy="22%" r="48%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="ps_${h.id}" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#9E4F66" flood-opacity="0.28"/>
+                </filter>
+              </defs>
+              <path d="${heartPath}" fill="url(#hg_${h.id})" />
+              <path d="${heartPath}" fill="url(#shine_${h.id})" />
+              <!-- صف لؤلؤ أبيض كثيف ولامع على كامل حافة القلب -->
+              <path d="${heartPath}" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 15.5" filter="url(#ps_${h.id})" />
+              <path d="${heartPath}" fill="none" stroke="#FFF0F5" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="0 15.5" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center px-10 pb-6 pt-5 select-none">
+              <span class="text-xs font-bold text-roseAccent bg-white/90 px-3 py-0.5 rounded-full mb-1.5 shadow-sm">${h.role}</span>
+              <h3 class="font-art text-2xl sm:text-3xl font-bold text-roseInk mb-2">${h.name}</h3>
+              <p class="text-xs sm:text-sm font-bold text-roseAccent mb-1">«انقروا هنا لتقرأوا رسالتي إليكم»</p>
+              <p class="font-naskh text-xs sm:text-sm leading-relaxed text-sageInk">
+                إلى طالباتي الغاليات، وأولياء الأمور الكرام، وزميلاتي المعلمات الفاضلات.
+              </p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openHeart(id, el) {
+      const h = appState.hearts.find(item => item.id === id);
+      if (!h) return;
+
+      const card = el.querySelector('.heart-card-3d');
+      if (card) {
+        card.classList.remove('heart-pulse');
+        void card.offsetWidth;
+        card.classList.add('heart-pulse');
+      }
+
+      // تناثر لؤلؤ وبتلات جوري وقلوب عند فتح الرسالة
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const icons = [h.emoji, '🤍', '🌹', '✨', '💗', '🫧'];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('span');
+        p.className = 'burst-particle text-lg sm:text-xl';
+        p.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / 18;
+        const dist = 75 + Math.random() * 115;
+        p.style.left = `${cx}px`;
+        p.style.top = `${cy}px`;
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist - 20}px`);
+        p.style.setProperty('--rot', `${(Math.random() - 0.5) * 140}deg`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1400);
+      }
+
+      document.getElementById('hmRoleBadge').textContent = `${h.role} • ${h.name}`;
+      document.getElementById('hmTitle').textContent = `«${h.title}»`;
+      document.getElementById('hmBody').textContent = h.body;
+      document.getElementById('hmSign').textContent = h.sign;
+      openModal('heartModal');
+    }
+
+    function printHeartMessage() {
+      const area = document.getElementById('printArea');
+      area.innerHTML = document.getElementById('heartLetterCapture').innerHTML;
+      area.classList.remove('hidden');
+      window.print();
+      setTimeout(() => area.classList.add('hidden'), 500);
+    }
+
+    // 2. رسم جداول الاختبارات الخمسة الرسمية
+    function buildScheduleHtml(s, compact = false) {
+      return `
+        <div class="text-center mb-4 pb-3 border-b border-roseBlush">
+          <p class="text-[11px] font-bold text-sageInk">المملكة العربية السعودية • وزارة التعليم • إدارة التعليم بمحافظة الطائف • الثانوية الثالثة</p>
+          <h4 class="font-art ${compact ? 'text-xl' : 'text-3xl'} font-bold text-roseAccent mt-1">${s.grade}</h4>
+          <p class="text-xs text-roseInk/80 mt-0.5">جدول الاختبار النهائي — الفترة الدراسية الأولى 1448هـ</p>
+        </div>
+        <table class="w-full text-center border-collapse ${compact ? 'text-xs' : 'text-sm sm:text-base'}">
+          <thead>
+            <tr class="bg-roseBg text-roseAccent">
+              <th class="border border-roseBlush p-2">اليوم والتاريخ</th>
+              <th class="border border-roseBlush p-2">المادة</th>
+              <th class="border border-roseBlush p-2">الزمن</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${s.rows.map(r => `
+              <tr>
+                <td class="border border-roseBlush p-2 font-medium">${r[0]}</td>
+                <td class="border border-roseBlush p-2 font-bold text-roseInk">${r[1]}</td>
+                <td class="border border-roseBlush p-2 text-sageInk">${r[2]}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div class="mt-4 pt-3 border-t border-roseBlush text-[11px] sm:text-xs text-sageInk leading-relaxed">
+          <p class="font-bold text-roseAccent mb-1">تعليمات الاختبارات:</p>
+          <ul class="list-disc list-inside space-y-0.5">
+            <li>الحضور يوميًا في الموعد المحدد للاختبار (يبدأ الساعة 7:30 صباحًا).</li>
+            <li>إحضار جميع الأدوات اللازمة والالتزام بالزي المدرسي الرسمي.</li>
+            <li>يُمنع إحضار الجوالات والساعات الذكية داخل المدرسة.</li>
+            <li>المحافظة على الكتب المدرسية والأوراق واحترامها.</li>
+          </ul>
+          <div class="mt-3 flex justify-between font-bold text-roseInk">
+            <span>وكيلة شؤون الطالبات: خديجة القرشي</span>
+            <span>مديرة المدرسة: جميلة الثبيتي</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSchedules() {
+      const grid = document.getElementById('schedulesGrid');
+      grid.innerHTML = appState.schedules.map(s => `
+        <div class="pearl-paper holo-frame rounded-3xl p-5 flex flex-col justify-between">
+          <div>${buildScheduleHtml(s, true)}</div>
+          <div class="mt-4 pt-3 border-t border-roseBlush flex gap-2">
+            <button onclick="openScheduleModal('${s.id}')" class="flex-1 py-2.5 rounded-full bg-roseAccent text-white text-xs font-bold hover:opacity-90 transition">عرض الجدول</button>
+            <button onclick="openScheduleModal('${s.id}', true)" class="flex-1 py-2.5 rounded-full bg-roseBg text-roseAccent border border-roseBlush text-xs font-bold hover:bg-roseBlush/60 transition">تحميل الجدول</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openScheduleModal(id, autoDownload = false) {
+      const s = appState.schedules.find(item => item.id === id);
+      if (!s) return;
+      document.getElementById('scheduleCaptureArea').innerHTML = buildScheduleHtml(s, false);
+      openModal('scheduleModal');
+      if (autoDownload) {
+        setTimeout(() => downloadElementAsPng('scheduleCaptureArea', `جدول_${s.grade}.png`), 400);
+      }
+    }
+
+    // 3. رسم قسم «سينما الأمل» بالأفلام الخمسة
+    function renderCinema() {
+      const grid = document.getElementById('cinemaGrid');
+      grid.innerHTML = appState.videos.map((v, i) => `
+        <div class="pearl-paper holo-frame rounded-3xl overflow-hidden flex flex-col">
+          <div class="relative aspect-video bg-roseBg overflow-hidden">
+            <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/640x360/FADADD/4A2331?text=سينما+الأمل'" />
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-roseAccent text-xs font-bold shadow">فيلم ${i + 1}</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1 justify-between space-y-4">
+            <div>
+              <h3 class="font-art text-2xl font-bold text-roseAccent mb-2">${v.title}</h3>
+              <p class="text-xs sm:text-sm text-sageInk leading-relaxed">${v.desc}</p>
+            </div>
+            <button onclick="openVideoModal('${v.id}', '${v.title.replace(/'/g, '')}', '${v.desc.replace(/'/g, '')}')" class="w-full py-2.5 rounded-full bg-gradient-to-l from-roseAccent to-roseDeep text-white text-sm font-bold shadow hover:opacity-95 transition">
+              شاهدي الفيلم ▶
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openVideoModal(id, title, desc) {
+      document.getElementById('vmTitle').textContent = title;
+      document.getElementById('vmDesc').textContent = desc;
+      document.getElementById('vmIframe').src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+      document.getElementById('vmFallbackLink').href = `https://youtu.be/${id}`;
+      openModal('videoModal');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('vmIframe').src = '';
+      closeModal('videoModal');
+    }
+
+    // 4. رسم الأقسام المطوية والمشاركات
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      const icon = document.getElementById(`${id}Icon`);
+      el.classList.toggle('open');
+      if (icon) icon.style.transform = el.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function renderContributions() {
+      const grades = ['الكل', 'الأول ثانوي، السنة المشتركة', 'الثاني ثانوي، عام', 'الثاني ثانوي، مسار إدارة', 'الثالث ثانوي، عام', 'الثالث ثانوي، مسار إدارة'];
+      document.getElementById('knowledgeFilterBar').innerHTML = grades.map(g => `
+        <button onclick="currentKnowledgeFilter='${g}'; renderContributions()" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${currentKnowledgeFilter === g ? 'bg-roseAccent text-white' : 'bg-white text-sageInk border border-roseBlush'}">${g}</button>
+      `).join('');
+
+      const approved = appState.contributions.filter(c => c.status === 'approved');
+      const kList = approved.filter(c => c.section === 'knowledge' && (currentKnowledgeFilter === 'الكل' || c.grade === currentKnowledgeFilter));
+      document.getElementById('knowledgeList').innerHTML = kList.length ? kList.map(c => `
+        <div class="bg-white/90 rounded-2xl p-4 border border-roseBlush shadow-sm">
+          <span class="text-[11px] font-bold text-roseAccent">${esc(c.grade)} • ${esc(c.subject)}</span>
+          <h4 class="font-bold text-roseInk mt-1">${esc(c.title)}</h4>
+          <p class="text-xs text-sageInk mt-1">${esc(c.body)}</p>
+          <div class="mt-2 flex items-center justify-between text-[11px] text-roseAccent/80">
+            <span>المعلمة: ${esc(c.author)}</span>
+            ${safeLink(c.link) ? `<a href="${esc(c.link)}" target="_blank" rel="noopener" class="underline font-bold">فتح المادة</a>` : ''}
+          </div>
+        </div>
+      `).join('') : '<p class="sm:col-span-2 text-center text-sm text-sageInk/75 py-4">لا توجد مواد إثرائية معتمدة في هذا التصنيف حاليًا.</p>';
+
+      const pList = approved.filter(c => c.section === 'parents');
+      document.getElementById('parentsList').innerHTML = pList.map(c => `
+        <div class="bg-white/90 rounded-2xl p-4 border border-roseBlush shadow-sm">
+          <h4 class="font-art text-xl font-bold text-roseAccent">${esc(c.title)}</h4>
+          <p class="font-naskh text-lg text-roseInk mt-1 leading-relaxed">${esc(c.body)}</p>
+          <p class="text-[11px] text-sageInk mt-2 font-bold">— ${esc(c.author)}</p>
+        </div>
+      `).join('');
+
+      const sList = approved.filter(c => c.section === 'students');
+      document.getElementById('studentsList').innerHTML = sList.map(c => `
+        <div class="bg-white/90 rounded-2xl p-4 border border-turquoisePearl/40 shadow-sm">
+          <h4 class="font-art text-xl font-bold text-roseAccent">${esc(c.title)}</h4>
+          <p class="font-naskh text-lg text-roseInk mt-1 leading-relaxed">${esc(c.body)}</p>
+          <p class="text-[11px] text-sageInk mt-2 font-bold">— ${esc(c.author)}</p>
+        </div>
+      `).join('');
+    }
+
+    // 5. رسم بطاقات الأدعية والتحفيز الثماني
+    function renderDuaa() {
+      const grid = document.getElementById('duaaGrid');
+      grid.innerHTML = appState.duaaCards.map(d => `
+        <button onclick="openDuaaModal(${d.id})" class="duaa-card pearl-paper holo-frame rounded-3xl p-6 text-center bg-gradient-to-b ${d.bg}">
+          <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold mb-3 ${d.type === 'آية قرآنية' ? 'bg-sageSoft/40 text-sageInk' : 'bg-white text-roseAccent'}">${d.type}</span>
+          <div class="text-3xl mb-2">${d.type === 'آية قرآنية' ? '🌿' : (d.type === 'دعاء عام' ? '🤍' : '🌹')}</div>
+          <h3 class="font-art text-2xl font-bold text-roseAccent">${d.title}</h3>
+          <p class="text-xs text-sageInk/80 mt-2">اضغطي لفتح البطاقة</p>
+        </button>
+      `).join('');
+    }
+
+    function openDuaaModal(id) {
+      const d = appState.duaaCards.find(item => item.id === id);
+      if (!d) return;
+      const badge = document.getElementById('dmBadge');
+      badge.textContent = d.type;
+      badge.className = `inline-block px-4 py-1 rounded-full text-xs font-bold mb-4 ${d.type === 'آية قرآنية' ? 'bg-sageSoft/40 text-sageInk' : 'bg-roseBg text-roseAccent'}`;
+      document.getElementById('dmTitle').textContent = d.title;
+      document.getElementById('dmText').textContent = d.text;
+      openModal('duaaModal');
+    }
+
+    // دوال مساعدة للنوافذ والحفظ كصورة PNG
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function downloadElementAsPng(elId, filename) {
+      if (typeof html2canvas === 'undefined') {
+        showToast('جارٍ تجهيز أداة الحفظ، حاولي بعد لحظة...');
+        return;
+      }
+      const el = document.getElementById(elId);
+      try {
+        const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#FFF9F5', useCORS: true });
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('تم حفظ الصورة بنجاح!');
+      } catch (e) {
+        showToast('تعذر حفظ الصورة، جربي خيار الطباعة.');
+      }
+    }
+
+    // =========================================================
+    // محرك خلفية اللؤلؤ الأبيض اللامع واللمعات الهولوجرافية وبتلات الجوري
+    // =========================================================
+    function initPearlBackground() {
+      const canvas = document.getElementById('pearlCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let W, H;
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const particles = [];
+      const total = prefersReduced ? 35 : 85;
+      for (let i = 0; i < total; i++) {
+        const typeRand = Math.random();
+        const type = typeRand < 0.45 ? 'pearl' : (typeRand < 0.78 ? 'sparkle' : 'petal');
+        particles.push({
+          type,
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: type === 'pearl' ? (2.8 + Math.random() * 6.5) : (type === 'sparkle' ? 2 + Math.random() * 4 : 6 + Math.random() * 8),
+          vx: (Math.random() - 0.5) * (type === 'petal' ? 0.45 : 0.2),
+          vy: type === 'petal' ? (0.35 + Math.random() * 0.55) : (-0.15 - Math.random() * 0.25),
+          phase: Math.random() * Math.PI * 2,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.015,
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(p => {
+          if (!prefersReduced) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.phase += 0.03;
+            p.rot += p.vRot;
+            if (p.y < -20) { p.y = H + 20; p.x = Math.random() * W; }
+            if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+            if (p.x < -20) p.x = W + 20;
+            if (p.x > W + 20) p.x = -20;
+          }
+
+          if (p.type === 'pearl') {
+            const g = ctx.createRadialGradient(p.x - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.1, p.x, p.y, p.r);
+            g.addColorStop(0, 'rgba(255,255,255,0.98)');
+            g.addColorStop(0.55, 'rgba(255,240,245,0.88)');
+            g.addColorStop(1, 'rgba(212,140,156,0.35)');
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = g;
+            ctx.fill();
+          } else if (p.type === 'sparkle') {
+            const alpha = 0.35 + Math.abs(Math.sin(p.phase)) * 0.65;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+            ctx.beginPath();
+            for (let k = 0; k < 4; k++) {
+              ctx.rotate(Math.PI / 2);
+              ctx.lineTo(0, -p.r * 1.4);
+              ctx.lineTo(p.r * 0.28, -p.r * 0.28);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          } else {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = 'rgba(244,194,194,0.48)';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        });
+        if (!prefersReduced) requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // التشغيل الفوري عند تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshPublic();
+      initPearlBackground();
+    });
+  </script>
+</body>
+</html>
