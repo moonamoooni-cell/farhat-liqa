@@ -4,7 +4,68 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>فَرْحَةُ لِقَاء | الثانوية الثالثة بالطائف</title>
+<script>
+window.addEventListener('DOMContentLoaded', async () => {
+  const base = 'https://farhat-liqa-moderation.amoooni1.chatgpt.site';
+  FARHAT_DATA.formLinks = {
+    knowledge: base + '/#knowledge',
+    parents: base + '/#parents',
+    students: base + '/#students'
+  };
+  FARHAT_DATA.contributions = [];
 
+  const original = renderContributions;
+  renderContributions = function () {
+    original();
+    for (const section of ['knowledge', 'parents', 'students']) {
+      const rows = appState.contributions.filter(c =>
+        c.status === 'approved' && c.section === section &&
+        (section !== 'knowledge' || currentKnowledgeFilter === 'الكل' ||
+         c.grade === currentKnowledgeFilter));
+      const cards = document.getElementById(section + 'List').children;
+      rows.forEach((c, i) => {
+        if (!cards[i]) return;
+        const links = [
+          [c.link, 'فتح الرابط'],
+          [c.pdfUrl, 'تنزيل PDF']
+        ];
+        links.forEach(([url, title]) => {
+          if (!safeLink(url)) return;
+          if (title === 'تنزيل PDF' &&
+              !url.startsWith(base + '/attachment/')) return;
+          const a = document.createElement('a');
+          a.href = url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'inline-block underline text-roseAccent m-2';
+          a.textContent = title;
+          cards[i].appendChild(a);
+        });
+      });
+    }
+  };
+
+  const admin = document.createElement('a');
+  admin.href = base + '/admin';
+  admin.target = '_blank';
+  admin.rel = 'noopener noreferrer';
+  admin.textContent = 'دخول لوحة التحكم الإدارية';
+  admin.className = 'block text-center underline text-roseAccent p-3';
+  document.querySelector('[data-contact]').after(admin);
+
+  try {
+    const r = await fetch(base + '/api/approved', {
+      cache: 'no-store',
+      credentials: 'omit'
+    });
+    if (!r.ok) throw Error();
+    appState.contributions = await r.json();
+    renderContributions();
+  } catch {
+    showToast('تعذر تحديث المشاركات المعتمدة');
+  }
+});
+</script>
   <!-- الخطوط العربية الفاخرة: Aref Ruqaa، Amiri، Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
