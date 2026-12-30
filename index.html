@@ -306,6 +306,34 @@ window.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
+    /* المقاطع العمودية للمبادرة: عرض كامل دون قصّ، مع الحفاظ على سينما الأمل */
+    .preparation-preview {
+      width: min(100%, 252px);
+      aspect-ratio: 9 / 16;
+    }
+    #videoModal.is-portrait .video-panel {
+      max-width: 28rem;
+      max-height: calc(100vh - 1.5rem);
+      max-height: calc(100dvh - 1.5rem);
+      overflow-y: auto;
+    }
+    #videoModal.is-portrait .video-frame {
+      width: min(100%, 360px);
+      width: min(100%, 360px, max(100px, calc((100dvh - 190px) * 0.5625)));
+      aspect-ratio: 9 / 16;
+      padding-top: 0;
+      margin-inline: auto;
+    }
+    #videoModal.is-portrait .video-footer {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.6rem;
+      text-align: center;
+    }
+    #videoModal.is-portrait .video-footer a {
+      align-self: center;
+    }
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #FFF0F5; }
     ::-webkit-scrollbar-thumb { background: #E8B4BC; border-radius: 999px; }
@@ -332,6 +360,9 @@ window.addEventListener('DOMContentLoaded', async () => {
         </a>
         <a href="#cinemaSection" class="hidden md:inline-flex px-3.5 py-1.5 rounded-full text-xs font-bold text-sageInk bg-roseBg hover:bg-roseBlush/70 transition">
           سينما الأمل
+        </a>
+        <a href="#preparationSection" class="hidden md:inline-flex px-3.5 py-1.5 rounded-full text-xs font-bold text-sageInk bg-roseBg hover:bg-roseBlush/70 transition">
+          لأجلكنّ تهيّأنا
         </a>
         
       </div>
@@ -467,6 +498,19 @@ window.addEventListener('DOMContentLoaded', async () => {
       <div id="cinemaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- يتم توليد الأفلام الخمسة تلقائيًا -->
       </div>
+    </section>
+
+    <!-- =========================================================
+         قسم «لأجلكنّ تهيّأنا» — تجهيزات المدرسة
+    ========================================================== -->
+    <section id="preparationSection" class="scroll-mt-20" aria-labelledby="preparationTitle">
+      <div class="text-center mb-10 sm:mb-12">
+        <h2 id="preparationTitle" class="font-art text-4xl sm:text-5xl font-bold text-roseAccent mb-3">لأجلكنّ تهيّأنا</h2>
+        <p class="text-sm sm:text-base text-sageInk/90 max-w-2xl mx-auto leading-relaxed">
+          بكل حبّ واهتمام.. هيّأنا المكان لاستقبالكنّ، لتبدأ رحلة الاختبارات بثقة وطمأنينة، وتُختتم بفرحة الإنجاز.
+        </p>
+      </div>
+      <div id="preparationGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto"></div>
     </section>
 
     <!-- =========================================================
@@ -657,15 +701,17 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   <!-- 3. نافذة تشغيل فيلم YouTube -->
   <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-roseInk/75 backdrop-blur-sm">
-    <div class="bg-white w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl animate-modal-pop">
+    <div class="video-panel bg-white w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl animate-modal-pop">
       <div class="flex items-center justify-between px-5 py-3.5 bg-roseBg border-b border-roseBlush">
         <h3 id="vmTitle" class="font-art text-xl sm:text-2xl font-bold text-roseAccent truncate"></h3>
         <button onclick="closeVideoModal()" class="w-9 h-9 rounded-full bg-white text-roseInk font-bold hover:bg-roseBlush transition">✕</button>
       </div>
-      <div class="relative w-full pt-[56.25%] bg-black">
-        <iframe id="vmIframe" class="absolute inset-0 w-full h-full" src="" title="سينما الأمل" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <div class="bg-black">
+        <div class="video-frame relative w-full pt-[56.25%] bg-black">
+          <iframe id="vmIframe" class="absolute inset-0 w-full h-full" src="" title="سينما الأمل" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
       </div>
-      <div class="p-4 flex items-center justify-between gap-3 bg-white">
+      <div class="video-footer p-4 flex items-center justify-between gap-3 bg-white">
         <p id="vmDesc" class="text-xs sm:text-sm text-sageInk"></p>
         <a id="vmFallbackLink" href="#" target="_blank" rel="noopener" class="shrink-0 px-4 py-2 rounded-full bg-roseAccent text-white text-xs font-bold">
           فتح على YouTube
@@ -879,6 +925,18 @@ window.FARHAT_DATA = {
       "desc": "رسالة تربوية تذكّركِ بأن النتائج مهمة، لكنها لا تختصر مواهبكِ وقدراتكِ وقيمتكِ الإنسانية."
     }
   ],
+  "preparationVideos": [
+    {
+      "id": "Oz0o9gB5PBM",
+      "title": "هنا تسكن الطمأنينة",
+      "desc": "بين اللوحات التحفيزية والأدعية التي تضيء شاشة مدرستنا، هيّأنا لكنّ أجواءً تبعث السكينة في القلوب، وترافقكنّ نحو اختبارات مكلّلة بالتوفيق."
+    },
+    {
+      "id": "PvhcE6DgooY",
+      "title": "تفاصيل صُنعت لأجلكنّ",
+      "desc": "جولة في تجهيزات الفصول ولجان الاختبارات، من ترتيب المقاعد إلى اللوحات التحفيزية على الأبواب؛ لنستقبلكنّ بكل حبّ في أجواء تليق بفرحة إنجازكنّ."
+    }
+  ],
   "duaaCards": [
     {
       "id": 1,
@@ -965,7 +1023,7 @@ window.FARHAT_DATA = {
 };
 </script>
   <script>
-    let appState = {hearts: [], schedules: [], videos: [], duaaCards: [], contributions: []};
+    let appState = {hearts: [], schedules: [], videos: [], preparationVideos: [], duaaCards: [], contributions: []};
     let currentKnowledgeFilter = 'الكل';
     function safeLink(v) {try {const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
     const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -973,7 +1031,7 @@ window.FARHAT_DATA = {
       if (!window.FARHAT_DATA) {showToast('تعذر تحميل المحتوى المعتمد.'); return;}
       appState = window.FARHAT_DATA;
       appState.contributions = (appState.contributions || []).filter(x => x.status === 'approved');
-      renderHearts(); renderSchedules(); renderCinema(); renderContributions(); renderDuaa();
+      renderHearts(); renderSchedules(); renderCinema(); renderPreparation(); renderContributions(); renderDuaa();
       document.querySelectorAll('[data-contact]').forEach(el => {
         try {
           const u = new URL(appState.formLinks?.[el.dataset.contact]);
@@ -1169,11 +1227,46 @@ window.FARHAT_DATA = {
       `).join('');
     }
 
-    function openVideoModal(id, title, desc) {
+    // مقاطع تجهيزات المدرسة بنفس البطاقات اللؤلؤية ونافذة التشغيل
+    function renderPreparation() {
+      const grid = document.getElementById('preparationGrid');
+      grid.innerHTML = (appState.preparationVideos || []).map((v, i) => `
+        <article class="pearl-paper holo-frame rounded-3xl overflow-hidden flex flex-col">
+          <div class="bg-roseBg/60 p-4 flex justify-center">
+            <button type="button" onclick="openPreparationVideo(${i})" aria-label="شاهدي: ${esc(v.title)}" class="preparation-preview relative block bg-roseInk overflow-hidden rounded-2xl shadow-sm hover:opacity-95 transition">
+              <img src="https://i.ytimg.com/vi/${esc(v.id)}/oar2.jpg" alt="${esc(v.title)}" class="absolute inset-0 w-full h-full object-contain" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${esc(v.id)}/hqdefault.jpg'" />
+              <span aria-hidden="true" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-white/90 text-roseAccent rounded-full shadow-lg flex items-center justify-center text-xl">▶</span>
+            </button>
+          </div>
+          <div class="p-5 flex flex-col flex-1 justify-between space-y-4">
+            <div>
+              <h3 class="font-art text-2xl font-bold text-roseAccent mb-2">${esc(v.title)}</h3>
+              <p class="text-xs sm:text-sm text-sageInk leading-relaxed">${esc(v.desc)}</p>
+            </div>
+            <button type="button" onclick="openPreparationVideo(${i})" class="w-full py-2.5 rounded-full bg-gradient-to-l from-roseAccent to-roseDeep text-white text-sm font-bold shadow hover:opacity-95 transition">
+              شاهدي الفيديو ▶
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openPreparationVideo(index) {
+      const v = appState.preparationVideos?.[index];
+      if (v) openVideoModal(v.id, v.title, v.desc, 'portrait');
+    }
+
+    function openVideoModal(id, title, desc, orientation = 'landscape') {
+      const portrait = orientation === 'portrait';
+      document.getElementById('videoModal').classList.toggle('is-portrait', portrait);
       document.getElementById('vmTitle').textContent = title;
       document.getElementById('vmDesc').textContent = desc;
-      document.getElementById('vmIframe').src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
-      document.getElementById('vmFallbackLink').href = `https://youtu.be/${id}`;
+      const iframe = document.getElementById('vmIframe');
+      iframe.title = title;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+      document.getElementById('vmFallbackLink').href = portrait
+        ? `https://www.youtube.com/shorts/${id}`
+        : `https://youtu.be/${id}`;
       openModal('videoModal');
     }
 
